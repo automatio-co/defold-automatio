@@ -43,8 +43,8 @@ local function request(method, path, key, body)
 	return nil, #words > 0 and table.concat(words, " ") or ("Automatio answered with the code " .. response.status .. "."), again
 end
 
---- Waits, and lets the editor work meanwhile.
-function M.pause(seconds)
+-- Waits, and lets the editor work meanwhile.
+local function pause(seconds)
 	if editor.platform:find("win32") then
 		editor.execute("powershell", "-NoProfile", "-Command", "Start-Sleep " .. seconds, { reload_resources = false })
 	else
@@ -74,7 +74,7 @@ function M.ask(key, goal)
 		return nil, problem
 	end
 	for _ = 1, 720 do
-		M.pause(5)
+		pause(5)
 		local found, trouble, again = request("GET", "/agent/" .. job.jobId, key)
 		if not found and not again then
 			return nil, trouble

@@ -6,7 +6,7 @@ local KEY = "automatio.api_key"
 local FOLDER = "/automatio-answers"
 
 local function dialog(title, children, button)
-	local result = editor.ui.show_dialog(editor.ui.dialog({
+	return editor.ui.show_dialog(editor.ui.dialog({
 		title = title,
 		width = 620,
 		resizable = true,
@@ -20,11 +20,6 @@ local function dialog(title, children, button)
 			editor.ui.dialog_button({ text = button, default = true, result = true }),
 		} or { editor.ui.dialog_button({ text = "Close", cancel = true, default = true, result = true }) },
 	}))
-	if result and button then
-		-- Enter closes the dialog first, and the text of the field comes right after it.
-		client.pause(1)
-	end
-	return result
 end
 
 -- One label per line: a dialog cuts a longer paragraph off at its first line.

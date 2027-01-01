@@ -14,7 +14,8 @@ keys() {
   local x y w h
   read -r x y w h <<< "$(xwininfo -id "$(xdotool getactivewindow)" | awk '/Absolute/ {printf "%s ", $NF} /Width|Height/ {printf "%s ", $NF}')"
   xdotool mousemove $((x + w / 2)) $((y + h - 135)) click 1; sleep 0.5; xdotool type --delay 30 "$1"; sleep 0.5; shot "typed-$((++typed))"
-  xdotool key Return; sleep 4
+  # The first Enter takes the text over, the second one presses the button.
+  xdotool key Return; sleep 1; xdotool key Return; sleep 4
 }
 sent() { grep -c "\"$1\"" sent.txt; }
 
