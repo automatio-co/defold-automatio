@@ -2,7 +2,7 @@
 
 Editor scripts for the [Defold](https://defold.com) editor. Ask a question from the menu, about your game or about the open file. An AI agent at [automatio.ai](https://automatio.ai), a large language model with a web search, looks it up, and the answer opens in the editor as a file with its sources.
 
-![The question, and the answer as a file in the editor](docs/answer.png)
+![The answer to a question, open as a file in the editor with its links](docs/answer.png)
 
 It helps with questions whose answer is on the web: which version brought a function, how others solved a problem, what a store asks for, whether a library still works with the current engine.
 
@@ -37,7 +37,7 @@ An answer takes from some seconds to a few minutes. You can go on working meanwh
 
 ## Tested
 
-[CI](.github/workflows/ci.yml) opens this project in the real editor of Defold 1.14.2 on Linux and works the dialogs: a wrong key, the right key, a question, a question about a file. The calls go to a stand-in there. Windows and macOS are not tested.
+[CI](.github/workflows/ci.yml) opens this project in the real editor of Defold 1.14.2 on Linux and works it with mouse and keyboard: a wrong key, the right key, a question from the menu, a question from a code file. It also fetches the library into an empty project. The calls go to a stand-in there, which gives an answer the real agent wrote. Windows and macOS are not tested.
 
 ## Help
 
