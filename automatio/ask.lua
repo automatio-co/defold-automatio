@@ -22,19 +22,39 @@ local function dialog(title, children, button)
 	}))
 end
 
-local function paragraph(text)
-	return editor.ui.paragraph({ text = text })
+-- One label per line: a dialog cuts a longer paragraph off at its first line.
+local function lines(...)
+	local labels = {}
+	for i, text in ipairs({ ... }) do
+		labels[i] = editor.ui.label({ text = text })
+	end
+	return editor.ui.vertical({ spacing = editor.ui.SPACING.SMALL, children = labels })
+end
+
+local function wrap(text)
+	local found, line = {}, ""
+	for word in text:gmatch("%S+") do
+		if #line + #word > 85 then
+			found[#found + 1], line = line, ""
+		end
+		line = line == "" and word or line .. " " .. word
+	end
+	found[#found + 1] = line
+	return lines(table.unpack(found))
 end
 
 local function say(problem)
-	dialog("Automatio", { paragraph(problem) })
+	dialog("Automatio", { wrap(problem) })
 end
 
 --- Asks for a key, checks it and keeps it encrypted in the preferences of this computer. True when a key is there.
 function M.set_key()
 	local key = ""
 	local saved = dialog("Automatio API Key", {
-		paragraph("Make a key at automatio.ai under Integrations, API keys, and switch on agent runs for it. The editor keeps it encrypted in your own preferences, not in the project."),
+		lines(
+			"Make a key at automatio.ai under Integrations, API keys, and switch on agent runs for it.",
+			"The editor keeps it encrypted in your own preferences, not in the project."
+		),
 		editor.ui.string_field({ value = "", on_value_changed = function(text) key = text end }),
 	}, "Save")
 	key = key:match("^%s*(.-)%s*$")
@@ -67,9 +87,12 @@ function M.ask(file)
 	end
 	local question = ""
 	local asked = dialog(file and "Ask Automatio About " .. file.path or "Ask Automatio", {
-		paragraph("An AI agent at automatio.ai, a large language model with a web search, looks it up. The answer opens as a file in " .. FOLDER .. ", from some seconds to a few minutes later. You can go on working."),
+		lines(
+			"An AI agent at automatio.ai, a large language model with a web search, looks it up.",
+			"The answer opens as a file in " .. FOLDER .. " when it is there. You can go on working.",
+			file and "The text of this file is sent along." or "Only your question is sent, nothing of your project."
+		),
 		editor.ui.string_field({ value = "", on_value_changed = function(text) question = text end }),
-		paragraph(file and "The text of this file is sent along." or "Only your question is sent, nothing of your project."),
 	}, "Ask")
 	if not asked or not question:find("%S") then
 		return

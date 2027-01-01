@@ -8,7 +8,11 @@ fail() { shot failed; echo "NOT OK: $1"; curl -s "http://localhost:$port/console
 ok() { echo "  ok: $1"; }
 shot() { import -window root "$out/$1.png"; }
 open() { curl -s "http://localhost:$port/test/$1" > "$out/$1.txt" & sleep 4; }
-keys() { xdotool type --delay 30 "$1"; sleep 0.5; xdotool key Return; sleep 1; xdotool key Return; sleep 4; }
+# The field is the last thing above the buttons.
+keys() {
+  eval "$(xdotool getactivewindow getwindowgeometry --shell)"
+  xdotool mousemove $((X + WIDTH / 2)) $((Y + HEIGHT - 138)) click 1; sleep 0.5; xdotool type --delay 30 "$1"; sleep 0.5; xdotool key Return; sleep 1; xdotool key Return; sleep 4
+}
 sent() { grep -c "\"$1\"" sent.txt; }
 
 Xvfb :99 -screen 0 1400x900x24 > /dev/null 2>&1 &
