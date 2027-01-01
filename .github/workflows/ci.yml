@@ -19,6 +19,8 @@ jobs:
           sed -i 's#https://automatio.ai/api/v1#http://127.0.0.1:18090/api/v1#' automatio/client.lua
           cp test/routes.lua routes.editor_script
           bash test/editor.sh /tmp/Defold "$PWD/out"
+      - name: As a library in another project
+        run: bash test/library.sh /tmp/Defold "$PWD/out" "https://github.com/$GITHUB_REPOSITORY/archive/$GITHUB_SHA.zip"
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: out, path: out }
