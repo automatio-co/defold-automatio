@@ -55,7 +55,7 @@ function M.set_key()
 			"Make a key at automatio.ai under Integrations, API keys, and switch on agent runs for it.",
 			"The editor keeps it encrypted in your own preferences, not in the project."
 		),
-		editor.ui.text_field({ on_text_changed = function(text) key = text end }),
+		editor.ui.string_field({ value = "", on_value_changed = function(text) key = text end }),
 	}, "Save")
 	key = key:match("^%s*(.-)%s*$")
 	if not saved or key == "" then
@@ -92,7 +92,7 @@ function M.ask(file)
 			"The answer opens as a file in " .. FOLDER .. " when it is there. You can go on working.",
 			file and "The text of this file is sent along." or "Only your question is sent, nothing of your project."
 		),
-		editor.ui.text_field({ on_text_changed = function(text) question = text end }),
+		editor.ui.string_field({ value = "", on_value_changed = function(text) question = text end }),
 	}, "Ask")
 	if not asked or not question:find("%S") then
 		return

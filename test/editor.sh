@@ -14,7 +14,8 @@ keys() {
   local x y w h
   read -r x y w h <<< "$(xwininfo -id "$(xdotool getactivewindow)" | awk '/Absolute/ {printf "%s ", $NF} /Width|Height/ {printf "%s ", $NF}')"
   xdotool mousemove $((x + w / 2)) $((y + h - 135)) click 1; sleep 0.5; xdotool type --delay 30 "$1"; sleep 0.5; shot "typed-$((++typed))"
-  xdotool key Return; sleep 4
+  # Enter stays in the field: the editor takes the text over and leaves the dialog open. So the button is clicked.
+  xdotool mousemove $((x + w - 50)) $((y + h - 41)) mousedown 1; sleep 0.1; xdotool mouseup 1; sleep 4
 }
 sent() { grep -c "\"$1\"" sent.txt; }
 
