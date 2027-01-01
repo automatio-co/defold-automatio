@@ -1,1 +1,17 @@
-placeholder
+**Defold 1.14.3** added panes for editor scripts — the [Editor Scripts manual](https://defold.com/manuals/editor-scripts/) states "Editor script panes are available starting with Defold 1.14.3," and the feature arrived in the [1.14.3 beta release notes](https://forum.defold.com/t/defold-1-14-3-beta/83715) (December 21, 2026).
+
+Details that matter:
+
+- **What was added:** a `M.get_panes()` function that an `.editor_script` module implements, returning panes defined with `editor.pane { id = ..., title = ..., location = ..., query = ..., render = ... }`, where `render` builds the pane content from `editor.ui` components ([1.14.3 beta release notes](https://forum.defold.com/t/defold-1-14-3-beta/83715)). Under the hood this was PR [#12730 "Allow extending the editor UI using scripting"](https://github.com/defold/defold/pull/13919) (referenced in those notes).
+- **Side effects on the editor layout:** every pane became a tab pane you can extend with your own tabs; the debugger panes (Call Stack, Variables) no longer replace Outline/Properties but appear as separate tabs, and Search Results stays hidden until there are results ([1.14.3 beta release notes](https://forum.defold.com/t/defold-1-14-3-beta/83715)).
+- **Don't confuse it with 1.13.1:** the [1.13.1 beta](https://forum.defold.com/t/defold-1-13-1-beta/83013) (July 13, 2026) added `editor.ui.tabs()` / `editor.ui.tab()` — tabs *inside editor-script UI such as dialogs* — which the notes describe as "create tab panes," but docked panes in the editor UI came only with 1.14.3. The official manual dates panes to 1.14.3.
+- **Beta vs. stable:** as of today (January 1, 2027) I only found 1.14.3 as a beta ([GitHub release v1.14.3-beta](https://github.com/defold/defold/releases/tag/1.14.3-beta), linked from the forum post). The latest stable release announcements I could find were [1.14.1](https://defold.com/2026/11/10/Defold-1-14-1/) (November 10, 2026); 1.14.2 stable is referenced in the 1.14.3 notes but I found no announcement page for it.
+
+What I could not find or confirm: a stable (non-beta) 1.14.3 release announcement, so if you need a production-safe version with panes, that confirmation is still pending — check [defold.com/release-notes](https://defold.com/release-notes/) or the [GitHub releases page](https://github.com/defold/defold/releases) for the stable tag.
+
+Sources:
+- [Editor scripts | Defold manual](https://defold.com/manuals/editor-scripts/) — "Editor script panes are available starting with Defold 1.14.3"; documents `M.get_panes()`
+- [Defold 1.14.3 Beta - Release notes (forum)](https://forum.defold.com/t/defold-1-14-3-beta/83715) — `M.get_panes`, `editor.pane`, layout changes, PR #13919
+- [Defold 1.13.1 BETA - Release notes (forum)](https://forum.defold.com/t/defold-1-13-1-beta/83013) — earlier `editor.ui.tabs()`/`editor.ui.tab()` feature
+- [Release v1.14.3 - beta · defold/defold · GitHub](https://github.com/defold/defold/releases/tag/1.14.3-beta) — beta download tag
+- [Defold release 1.14.1](https://defold.com/2026/11/10/Defold-1-14-1/) — latest stable announcement found
