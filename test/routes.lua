@@ -16,6 +16,7 @@ function M.get_http_server_routes()
 		route("/test/file", function()
 			ask.ask({ path = "/main/player.script", text = editor.get("/main/player.script", "text") })
 		end),
+		route("/test/open", function() editor.ui.open_resource("/main/player.script") end),
 		route("/test/ready", function() assert(editor.prefs.get("automatio.api_key")) end),
 	}
 end

@@ -45,6 +45,11 @@ open file; shot file; keys "Does it move faster on a slow computer?"; sleep 12
 [ "$(sent POST)" = 2 ] || fail "the second question was asked"
 grep POST sent.txt | tail -1 | grep -q "acquire_input_focus" || fail "the file went along"
 ok "the file goes along when it is asked for"
+# The commands themselves, in the menu and in a code file.
+xdotool mousemove 262 60 click 1; sleep 2; shot menu; xdotool key Escape; sleep 1
+curl -s "http://localhost:$port/test/open" > "$out/open.txt"; sleep 4
+xdotool mousemove 700 250 click 1; sleep 1; xdotool click 3; sleep 2; shot code-menu; xdotool key Escape; sleep 1
+
 grep -rq "test-key" . --include=* --exclude=sent.txt --exclude-dir=.git --exclude-dir=test --exclude-dir=.github && fail "the key is not in the project"
 ok "the key is not in the project"
 curl -s "http://localhost:$port/console" > "$out/console.json"
