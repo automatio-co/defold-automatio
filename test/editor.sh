@@ -11,8 +11,9 @@ open() { curl -s "http://localhost:$port/test/$1" > "$out/$1.txt" & sleep 4; }
 # The field is the last thing above the buttons.
 typed=0
 keys() {
-  eval "$(xdotool getactivewindow getwindowgeometry --shell)"
-  xdotool mousemove $((X + WIDTH / 2)) $((Y + HEIGHT - 138)) click 1; sleep 0.5; xdotool type --delay 30 "$1"; sleep 0.5; shot "typed-$((++typed))"
+  local x y w h
+  read -r x y w h <<< "$(xwininfo -id "$(xdotool getactivewindow)" | awk '/Absolute/ {printf "%s ", $NF} /Width|Height/ {printf "%s ", $NF}')"
+  xdotool mousemove $((x + w / 2)) $((y + h - 135)) click 1; sleep 0.5; xdotool type --delay 30 "$1"; sleep 0.5; shot "typed-$((++typed))"
   xdotool key Return; sleep 4
 }
 sent() { grep -c "\"$1\"" sent.txt; }
