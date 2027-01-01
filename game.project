@@ -1,0 +1,9 @@
+[project]
+title = Automatio for Defold
+version = 1.0.0
+
+[bootstrap]
+main_collection = /main/main.collectionc
+
+[library]
+include_dirs = automatio

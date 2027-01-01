@@ -1,0 +1,24 @@
+name: CI
+on: { push: { branches: [main], paths-ignore: ["**.md", "docs/**"] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  editor:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -qy xvfb openbox xdotool imagemagick libgl1 libglu1-mesa libgtk-3-0 > /dev/null
+          curl -sfL -o /tmp/defold.tar.gz https://github.com/defold/defold/releases/download/1.14.2/Defold-x86_64-linux.tar.gz
+          tar xzf /tmp/defold.tar.gz -C /tmp && ls /tmp/Defold
+      - name: The dialogs in the editor
+        run: |
+          mkdir -p out; touch sent.txt
+          (nohup node test/stand-in.mjs sent.txt > out/stand-in.log 2>&1 &)
+          sed -i 's#https://automatio.ai/api/v1#http://127.0.0.1:18090/api/v1#' automatio/client.lua
+          cp test/routes.lua routes.editor_script
+          bash test/editor.sh /tmp/Defold "$PWD/out"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: out, path: out }

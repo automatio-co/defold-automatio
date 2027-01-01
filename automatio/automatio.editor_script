@@ -1,0 +1,45 @@
+local ask = require "automatio.ask"
+
+local M = {}
+
+local function is_text(node)
+	return editor.can_get(node, "text")
+end
+
+local function ask_about(node)
+	ask.ask({ path = editor.get(node, "path"), text = editor.get(node, "text") })
+end
+
+function M.get_prefs_schema()
+	return { ["automatio.api_key"] = editor.prefs.schema.password({ scope = editor.prefs.SCOPE.GLOBAL }) }
+end
+
+function M.get_commands()
+	return {
+		{
+			label = "Ask Automatio...",
+			locations = { "Project" },
+			run = function() ask.ask() end,
+		},
+		{
+			label = "Automatio API Key...",
+			locations = { "Project" },
+			run = function() ask.set_key() end,
+		},
+		{
+			label = "Ask Automatio About This File...",
+			locations = { "Assets" },
+			query = { selection = { type = "resource", cardinality = "one" } },
+			active = function(opts) return is_text(opts.selection) end,
+			run = function(opts) ask_about(opts.selection) end,
+		},
+		{
+			label = "Ask Automatio About This File...",
+			locations = { "Code" },
+			query = { active_view = { type = "code" } },
+			run = function(opts) ask_about(editor.get(opts.active_view, "resource")) end,
+		},
+	}
+end
+
+return M
