@@ -46,9 +46,17 @@ open file; shot file; keys "Does it move faster on a slow computer?"; sleep 12
 grep POST sent.txt | tail -1 | grep -q "acquire_input_focus" || fail "the file went along"
 ok "the file goes along when it is asked for"
 # The commands themselves, in the menu and in a code file.
-xdotool mousemove 262 60 click 1; sleep 2; shot menu; xdotool key Escape; sleep 1
+xdotool mousemove 262 60 click 1; sleep 2; shot menu; xdotool mousemove 288 487 click 1; sleep 4; shot project
+keys "What is Defold?"; sleep 12
+[ "$(sent POST)" = 3 ] || fail "the command in the menu asks"
+ok "the command in the menu works"
 curl -s "http://localhost:$port/test/open" > "$out/open.txt"; sleep 4
-xdotool mousemove 700 250 click 1; sleep 1; xdotool click 3; sleep 2; shot code-menu; xdotool key Escape; sleep 1
+xdotool mousemove 700 250 click 1; sleep 1; xdotool click 3; sleep 2; shot code-menu; xdotool mousemove 795 359 click 1; sleep 4; shot code
+keys "What does dt mean?"; sleep 12
+[ "$(sent POST)" = 4 ] || fail "the command in a code file asks"
+grep POST sent.txt | tail -1 | grep -q "acquire_input_focus" || fail "the command in a code file sends the file"
+ok "the command in a code file works"
+xdotool mousemove 188 402 click 1; sleep 1; xdotool click 3; sleep 2; shot assets-menu; xdotool key Escape; sleep 1
 
 grep -rq "test-key" . --include=* --exclude=sent.txt --exclude-dir=.git --exclude-dir=test --exclude-dir=.github && fail "the key is not in the project"
 ok "the key is not in the project"
